@@ -68,6 +68,11 @@ void Football::printInfo(std::ostream& out) const {
         << "Повний час матчу:   " << getTotalDuration() << " хв";
 }
 
+std::ostream& operator<<(std::ostream& out, const Football& match) {
+    match.printInfo(out);
+    return out;
+}
+
 std::istream& operator>>(std::istream& in, Football& match) {
     char buffer[256];
     int home{};

@@ -7,16 +7,15 @@
 
 int main() {
     Football match("Champions_League", 2, 1, 4);
-    const char* fileName = "football.txt";
+    const char* fileName = L4_SOURCE_DIR "/football.txt";
     int choice = -1;
 
     while (choice != 0) {
-        std::cout << "\n1. Показати матч (успадковані та override методи)\n"
+        std::cout << "\n1. Показати матч (успадковані та перевизначені методи)\n"
                   << "2. Ввести матч з консолі (operator>>)\n"
                   << "3. Записати матч у файл (ofstream)\n"
                   << "4. Зчитати матч із файлу (ifstream)\n"
                   << "5. Рядковий потік поверх char[] (istrstream / ostrstream)\n"
-                  << "6. Поліморфізм (SportGame* -> Football)\n"
                   << "0. Вихід\n> ";
 
         if (!(std::cin >> choice)) {
@@ -70,15 +69,9 @@ int main() {
                     char output[512] = {};
                     std::ostrstream outStr(output, sizeof(output));
                     streamMatch.printInfo(outStr);
-                    outStr << std::ends; // ставимо '\0' в кінець масиву
+                    outStr << std::ends;
 
                     std::cout << "З рядкового потоку:\n" << output << "\n";
-                    break;
-                }
-                case 6: {
-                    SportGame* ptr = new Football("UPL", 1, 0, 3);
-                    std::cout << *ptr << "\n";
-                    delete ptr;
                     break;
                 }
                 case 0:

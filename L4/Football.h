@@ -13,7 +13,7 @@ public:
     Football(const char* league, int homeGoals, int awayGoals, int extraTime);
     Football(const Football& other);
     Football& operator=(const Football& other);
-    ~Football() override { delete[] league; }
+    ~Football() { delete[] league; }
 
     const char* getLeague() const { return league ? league : "Невідома ліга"; }
     int getHomeGoals() const { return homeGoals; }
@@ -27,8 +27,9 @@ public:
 
     const char* getMatchResult() const;
 
-    int getTotalDuration() const override { return duration + extraTime; }
-    void printInfo(std::ostream& out) const override;
+    int getTotalDuration() const { return duration + extraTime; }
+    void printInfo(std::ostream& out) const;
 
+    friend std::ostream& operator<<(std::ostream& out, const Football& match);
     friend std::istream& operator>>(std::istream& in, Football& match);
 };

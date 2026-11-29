@@ -11,3 +11,5 @@ add_executable(L4
         Football.h
         Football.cpp
 )
+
+target_compile_definitions(L4 PRIVATE L4_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")

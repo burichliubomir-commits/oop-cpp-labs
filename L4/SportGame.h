@@ -11,12 +11,12 @@ protected:
     static char* copyString(const char* src);
 
 public:
-    SportGame() : name{nullptr}, players{0}, duration{0}, isOlympic {false} {}
+    SportGame() : name{nullptr}, players{0}, duration{0}, isOlympic{false} {}
     SportGame(const char* src, int players, int duration, bool isOlympic);
     SportGame(const SportGame &other);
     SportGame& operator=(const SportGame &other);
 
-    virtual ~SportGame() { delete[] name; }
+    ~SportGame() { delete[] name; }
 
     const char* getName() const { return name ? name : "Unknown"; }
     int getPlayers() const { return players; }
@@ -28,8 +28,8 @@ public:
     void setDuration(int newDuration);
     void setIsOlympic(bool newIsOlympic);
 
-    virtual int getTotalDuration() const { return duration; }
-    virtual void printInfo(std::ostream& out) const;
+    int getTotalDuration() const { return duration; }
+    void printInfo(std::ostream& out) const;
 
     friend std::ostream& operator<<(std::ostream& out, const SportGame& game);
     friend std::istream& operator>>(std::istream& in, SportGame& game);
