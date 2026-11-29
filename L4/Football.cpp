@@ -62,11 +62,10 @@ const char* Football::getMatchResult() const {
 
 void Football::printInfo(std::ostream& out) const {
     SportGame::printInfo(out);
-    out << "\n  -> Ліга: " << getLeague()
-        << " | Рахунок: " << homeGoals << ":" << awayGoals
-        << " (" << getMatchResult() << ")"
-        << " | Доданий час: +" << extraTime << " хв"
-        << " | Загальний час матчу: " << getTotalDuration() << " хв";
+    out << "\nЛіга / турнір:      " << getLeague() << "\n"
+        << "Рахунок матчу:      " << homeGoals << ":" << awayGoals << " (" << getMatchResult() << ")\n"
+        << "Доданий час:        +" << extraTime << " хв\n"
+        << "Повний час матчу:   " << getTotalDuration() << " хв";
 }
 
 std::istream& operator>>(std::istream& in, Football& match) {

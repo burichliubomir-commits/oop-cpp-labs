@@ -41,24 +41,27 @@ void SportGame::setPlayers(const int newPlayers) {
     if (newPlayers <= 0) { players = 0;}
     else { players = newPlayers; }
 }
+
 void SportGame::setDuration(const int newDuration) {
     if (newDuration <= 0) { duration = 0; }
     else { duration = newDuration; }
 }
+
 void SportGame::setIsOlympic(const bool newIsOlympic) {
     isOlympic = newIsOlympic;
 }
+
 void SportGame::printInfo(std::ostream& out) const {
-    out << "Спорт: " << getName()
-        << " | Гравців в команді: " << players
-        << " (Загальна кількість гравців: " << getTotalPlayers() << ")"
-        << " | Тривалість: " << duration << " хвилин"
-        << " | " << (isOlympic ? "Олімпійський вид спорту" : "Не олімпійський вид спорту");
+    out << "Вид спорту:         " << getName() << "\n"
+        << "Гравців у команді:  " << players << " (всього на полі: " << getTotalPlayers() << ")\n"
+        << "Базова тривалість:  " << duration << " хв\n"
+        << "Статус:             " << (isOlympic ? "Олімпійський" : "Неолімпійський");
 }
 std::ostream& operator<<(std::ostream& out, const SportGame& game) {
     game.printInfo(out);
     return out;
 }
+
 std::istream& operator>>(std::istream& in, SportGame& game) {
     char buffer[256];
     int players{};
