@@ -13,5 +13,4 @@ add_executable(L2
         Stack.cpp
         StackIO.h
         StackIO.cpp
-        ../L5/main.cpp
 )
